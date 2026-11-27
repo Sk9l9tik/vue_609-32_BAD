@@ -16,10 +16,12 @@ const model = defineModel({ required: true })
 
 <template>
   <div>
-    <label v-if="labelText" class="block text-sm font-medium text-slate-700">
-      {{ labelText }}
-      <input v-model="model" :type="type" :placeholder="placeholder" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-800 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20" :required="required" v-bind="$attrs" />
+    <label class="block text-sm font-medium text-slate-700">
+      <span v-if="labelText">{{ labelText }}</span>
+      <input v-model="model" :type="type" :placeholder="placeholder" class="mt-1 w-full rounded-xl
+        border border-slate-300 px-4 py-2.5 text-slate-800 outline-none transition
+        focus:border-red-500 focus:ring-2 focus:ring-red-500/20" :required="required"
+        v-bind="$attrs" />
     </label>
-    <input v-else v-model="model" :type="type" :placeholder="placeholder" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-800 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20" :required="required" v-bind="$attrs" />
   </div>
 </template>
