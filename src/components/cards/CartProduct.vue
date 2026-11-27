@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { useFavoritesStore } from "@/stores/favorites";
-import { useCartStore, type CartItem } from "@/stores/cart";
+import { useCartStore } from "@/stores/cart";
 
 const favoritesStore = useFavoritesStore();
 const cartStore = useCartStore();
-defineProps<{
-  product: CartItem;
-}>();
+defineProps({ product: { type: Object, required: true } });
 </script>
 <template>
   <div
-    class="p-5 bg-slate-100 rounded-4xl flex items-start justify-between gap-10"
+    class="p-4 sm:p-5 bg-slate-100 rounded-4xl flex flex-wrap items-start justify-between gap-4 lg:gap-6"
   >
-    <div class="flex gap-4 flex-1">
-      <div class="w-30 h-30 overflow-hidden">
+    <div class="flex min-w-0 w-full gap-4 sm:flex-1 sm:w-auto">
+      <div class="w-20 h-20 sm:w-30 sm:h-30 shrink-0 overflow-hidden">
         <img
           :src="product.imageUrl"
           alt=""

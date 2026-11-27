@@ -43,3 +43,4 @@ typst_templates
 
 *.typ
 *.pdf
+*.env

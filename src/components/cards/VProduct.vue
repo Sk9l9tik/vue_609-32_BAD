@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { useFavoritesStore } from '@/stores/favorites';
 import { useCartStore } from '@/stores/cart';
-import type { Product } from '@/types/product';
 
 const favoritesStore = useFavoritesStore();
 const cartStore = useCartStore();
 
-defineProps<{
-  product: Product;
-}>();
+defineProps({ product: { type: Object, required: true } });
 </script>
 
 <template>
